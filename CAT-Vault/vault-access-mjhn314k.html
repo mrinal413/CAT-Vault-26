@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Keep this post-payment download page hidden from search engines -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Download Your Pack — The CAT 99%ile Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #0b132b;
+      --accent: #d97706;
+      --accent-bright: #f59e0b;
+      --accent-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Confirmation Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22), transparent 45%),
+                  linear-gradient(160deg, var(--navy) 0%, #16203d 100%);
+      color: #ffffff;
+      padding: 46px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .success-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid #34d399;
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 auto 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .receipt-pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .receipt-pill-row span strong {
+      color: #fde68a;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: -34px auto 72px;
+      padding: 0 20px;
+    }
+
+    /* Download All Banner */
+    .bulk-card {
+      background: var(--surface);
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .bulk-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .bulk-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .btn-download-all {
+      background: linear-gradient(135deg, var(--emerald) 0%, #047857 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -6px rgba(5, 150, 105, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-download-all:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-download-all:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .bulk-status {
+      width: 100%;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald);
+      display: none;
+    }
+
+    .bulk-status.visible {
+      display: block;
+    }
+
+    /* Section Group Headers */
+    .group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Individual Download Cards */
+    .download-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dl-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dl-card.bonus {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%);
+      border-color: #fcd34d;
+    }
+
+    .dl-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .dl-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .dl-badge.qa { background: var(--blue-soft); color: var(--blue); }
+    .dl-badge.varc { background: var(--purple-soft); color: var(--purple); }
+    .dl-badge.lrdi { background: var(--emerald-soft); color: var(--emerald); }
+    .dl-badge.bonus { background: var(--accent-soft); color: var(--accent); }
+
+    .dl-info h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .dl-info p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .btn-dl {
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-dl:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .btn-dl.downloaded {
+      background: var(--emerald);
+    }
+
+    /* Study Tip & Support Box */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .info-card a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 0 20px 36px;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid { grid-template-columns: 1.3fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Confirmation -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="success-ring">✓</div>
+      <h1>Payment Confirmed! Your CAT Vault Is Unlocked.</h1>
+      <p>Thank you for your purchase. Bookmark this page or download all 7 PDFs below right now for offline access on your laptop, tablet, or phone.</p>
+      <div class="receipt-pill-row" id="receiptRow">
+        <span>Pack: <strong>The CAT 99%ile Vault (7 PDFs)</strong></span>
+        <span id="receiptEmailWrap" style="display:none;">• Email: <strong id="receiptEmail"></strong></span>
+        <span id="receiptPayIdWrap" style="display:none;">• Payment ID: <strong id="receiptPayId"></strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <main class="container">
+    <!-- Bulk Download Card -->
+    <div class="bulk-card">
+      <div>
+        <h2>Download All 7 PDFs Together</h2>
+        <p>Triggers all 7 files sequentially. If your browser asks to allow multiple downloads, click <strong>Allow</strong>.</p>
+      </div>
+      <button type="button" class="btn-download-all" id="downloadAllBtn">
+        ⬇ Download All 7 PDFs
+      </button>
+      <div class="bulk-status" id="bulkStatus"></div>
+    </div>
+
+    <!-- Quantitative Aptitude -->
+    <div class="group-title">Quantitative Aptitude (3 PDFs)</div>
+    <div class="download-list">
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge qa">QA 1</div>
+          <div class="dl-info">
+            <h3>CAT QA: 2017–2025 Trend Analysis & 100 High-Frequency Questions</h3>
+            <p>62 MCQs + 38 TITA • Arithmetic, Algebra, Geometry, Number System & Modern Math</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_qa_analysis_and_100_questions.pdf" download="cat_qa_analysis_and_100_questions.pdf">⬇ Download PDF</a>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge qa">QA 2</div>
+          <div class="dl-info">
+            <h3>CAT QA: Master Answer Key & Step-by-Step Solutions</h3>
+            <p>Complete exam-speed derivations and quick answer table for Q1–Q100</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_qa_100_solutions.pdf" download="cat_qa_100_solutions.pdf">⬇ Download PDF</a>
+      </div>
+
+      <div class="dl-card bonus">
+        <div class="dl-left">
+          <div class="dl-badge bonus">★</div>
+          <div class="dl-info">
+            <h3>Bonus: CAT QA Last-Minute Formula & Shortcut Sheet</h3>
+            <p>Speed calculation benchmarks, all 5 QA units, shortcuts & exam-day trap checklist</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_qa_last_minute_formula_sheet.pdf" download="cat_qa_last_minute_formula_sheet.pdf">⬇ Download PDF</a>
+      </div>
+    </div>
+
+    <!-- VARC -->
+    <div class="group-title">Verbal Ability & Reading Comprehension (2 PDFs)</div>
+    <div class="download-list">
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge varc">VA 1</div>
+          <div class="dl-info">
+            <h3>CAT VARC: 2017–2025 Analysis, 17 High-Probability RCs & 40 VA Questions</h3>
+            <p>17 CAT-grade passages (68 MCQs) + 10 each of Para Summary, Para Jumbles, OOO & Missing Sentence</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_varc_analysis_and_questions.pdf" download="cat_varc_analysis_and_questions.pdf">⬇ Download PDF</a>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge varc">VA 2</div>
+          <div class="dl-info">
+            <h3>CAT VARC: Master Answer Key & Detailed Explanations</h3>
+            <p>Option-elimination logic and sequencing breakdowns for all 108 VARC questions</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_varc_answers_and_solutions.pdf" download="cat_varc_answers_and_solutions.pdf">⬇ Download PDF</a>
+      </div>
+    </div>
+
+    <!-- LRDI -->
+    <div class="group-title">Logical Reasoning & Data Interpretation (2 PDFs)</div>
+    <div class="download-list">
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge lrdi">DI 1</div>
+          <div class="dl-info">
+            <h3>CAT LRDI: 2017–2025 Trend Analysis & 25 High-Probability CAT-Format Sets</h3>
+            <p>25 original sets (100 questions: 67 MCQs + 33 TITA) across all 6 recurring clusters</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_lrdi_analysis_and_25_sets.pdf" download="cat_lrdi_analysis_and_25_sets.pdf">⬇ Download PDF</a>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="dl-badge lrdi">DI 2</div>
+          <div class="dl-info">
+            <h3>CAT LRDI: Master Answer Key, Solved Grids & Deduction Chains</h3>
+            <p>Complete solved tables and exact deduction steps for all 25 sets</p>
+          </div>
+        </div>
+        <a class="btn-dl" href="./pdfs/cat_lrdi_answers_and_solutions.pdf" download="cat_lrdi_answers_and_solutions.pdf">⬇ Download PDF</a>
+      </div>
+    </div>
+
+    <!-- Usage Tips & Support -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Recommended 10-Day Sprint Plan</h3>
+        <ul>
+          <li><strong>VARC:</strong> Solve 2 RCs + 4 VA questions daily under a strict 22-minute timer, then audit every wrong option using the Explanations PDF.</li>
+          <li><strong>LRDI:</strong> Pick 2–3 sets per day under a 40-minute timer; spend 3 minutes scanning all sets before committing to your first solve.</li>
+          <li><strong>QA:</strong> Drill 10–12 mixed questions daily and revise the Formula & Shortcut Sheet every night before bed.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Save This Page & Need Help?</h3>
+        <p style="margin-bottom:10px;">Bookmark this URL right now so you can re-download your PDFs anytime on another device.</p>
+        <p>Trouble downloading a file? Forward your Razorpay payment receipt to <a href="mailto:support@example.com" id="supportLink">support@example.com</a> and we will email you a backup link.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    The CAT 99%ile Vault • For personal study use only. Please do not redistribute.
+  </footer>
+
+  <script>
+    /* =========================================================================
+       SELLER CONFIGURATION — UPDATE YOUR SUPPORT EMAIL
+       ========================================================================= */
+    const SUPPORT_EMAIL = "designsbymrin@gmail.com"; // <-- Replace with your support email
+
+    const PDF_FILES = [
+      { path: "./pdfs/cat_qa_analysis_and_100_questions.pdf", name: "cat_qa_analysis_and_100_questions.pdf" },
+      { path: "./pdfs/cat_qa_100_solutions.pdf",              name: "cat_qa_100_solutions.pdf" },
+      { path: "./pdfs/cat_qa_last_minute_formula_sheet.pdf",  name: "cat_qa_last_minute_formula_sheet.pdf" },
+      { path: "./pdfs/cat_varc_analysis_and_questions.pdf",   name: "cat_varc_analysis_and_questions.pdf" },
+      { path: "./pdfs/cat_varc_answers_and_solutions.pdf",    name: "cat_varc_answers_and_solutions.pdf" },
+      { path: "./pdfs/cat_lrdi_analysis_and_25_sets.pdf",     name: "cat_lrdi_analysis_and_25_sets.pdf" },
+      { path: "./pdfs/cat_lrdi_answers_and_solutions.pdf",    name: "cat_lrdi_answers_and_solutions.pdf" }
+    ];
+
+    // Set support email
+    const supportLink = document.getElementById("supportLink");
+    supportLink.textContent = SUPPORT_EMAIL;
+    supportLink.href = "mailto:" + SUPPORT_EMAIL;
+
+    // Populate Razorpay payment ID (passed automatically by Razorpay redirect) and saved buyer email
+    const params = new URLSearchParams(window.location.search);
+    const rzpPaymentId = params.get("razorpay_payment_id");
+    if (rzpPaymentId) {
+      document.getElementById("receiptPayId").textContent = rzpPaymentId;
+      document.getElementById("receiptPayIdWrap").style.display = "inline";
+    }
+
+    try {
+      const savedOrder = JSON.parse(localStorage.getItem("cat99vault_order") || "null");
+      if (savedOrder && savedOrder.email) {
+        document.getElementById("receiptEmail").textContent = savedOrder.email;
+        document.getElementById("receiptEmailWrap").style.display = "inline";
+      }
+    } catch (_) {}
+
+    // Mark individual buttons as downloaded on click
+    document.querySelectorAll(".btn-dl").forEach((link) => {
+      link.addEventListener("click", () => {
+        link.classList.add("downloaded");
+        link.textContent = "✓ Downloaded";
+      });
+    });
+
+    // Staggered Download All 7 PDFs
+    const downloadAllBtn = document.getElementById("downloadAllBtn");
+    const bulkStatus = document.getElementById("bulkStatus");
+
+    downloadAllBtn.addEventListener("click", () => {
+      downloadAllBtn.disabled = true;
+      bulkStatus.classList.add("visible");
+      bulkStatus.textContent = "Starting downloads (1 of 7)...";
+
+      PDF_FILES.forEach((file, idx) => {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = file.path;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          bulkStatus.textContent =
+            idx < PDF_FILES.length - 1
+              ? `Downloading ${idx + 1} of ${PDF_FILES.length}: ${file.name}`
+              : "✓ All 7 PDF downloads triggered! If any file didn't start, click its individual Download button below.";
+
+          if (idx === PDF_FILES.length - 1) {
+            downloadAllBtn.disabled = false;
+            downloadAllBtn.textContent = "✓ Download All 7 Again";
+          }
+        }, idx * 500);
+      });
+    });
+  </script>
+</body>
+</html>
